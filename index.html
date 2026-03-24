@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoGeo - Devinez o&ugrave; vous &ecirc;tes !</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="start-container">
+            <h1 class="logo">GeoGeo</h1>
+            <p class="tagline">Explorez le monde. Devinez o&ugrave; vous &ecirc;tes.</p>
+            <div class="mode-selection">
+                <h2>Choisissez un mode</h2>
+                <div class="mode-cards">
+                    <div class="mode-card" data-mode="world">
+                        <span class="mode-icon">&#127758;</span>
+                        <h3>Monde</h3>
+                        <p>Partout sur la plan&egrave;te</p>
+                    </div>
+                    <div class="mode-card" data-mode="europe">
+                        <span class="mode-icon">&#127466;&#127482;</span>
+                        <h3>Europe</h3>
+                        <p>Villes europ&eacute;ennes</p>
+                    </div>
+                    <div class="mode-card" data-mode="france">
+                        <span class="mode-icon">&#127467;&#127479;</span>
+                        <h3>France</h3>
+                        <p>L'Hexagone</p>
+                    </div>
+                    <div class="mode-card" data-mode="landmarks">
+                        <span class="mode-icon">&#127963;</span>
+                        <h3>Monuments</h3>
+                        <p>Lieux c&eacute;l&egrave;bres</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div id="streetview-container">
+            <iframe id="streetview" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div id="round-info">
+                <span id="round-counter">Round 1/5</span>
+                <span id="total-score">Score: 0</span>
+            </div>
+        </div>
+
+        <div id="guess-panel" class="collapsed">
+            <div id="panel-toggle" title="Agrandir/R&eacute;duire la carte">
+                <span id="toggle-arrow">&#9650;</span>
+            </div>
+            <div id="guess-map"></div>
+            <button id="guess-btn" disabled>Devinez !</button>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+        <div id="result-header">
+            <h2 id="result-text"></h2>
+            <p id="result-distance"></p>
+            <p id="result-points"></p>
+        </div>
+        <div id="result-map"></div>
+        <button id="next-btn">Suivant</button>
+    </div>
+
+    <!-- Final Score Screen -->
+    <div id="final-screen" class="screen">
+        <div class="final-container">
+            <h1>Partie termin&eacute;e !</h1>
+            <div id="final-score-display">
+                <span id="final-score-value">0</span>
+                <span class="score-max">/ 25 000</span>
+            </div>
+            <div id="final-stars"></div>
+            <div id="round-summary"></div>
+            <button id="play-again-btn">Rejouer</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="locations.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
